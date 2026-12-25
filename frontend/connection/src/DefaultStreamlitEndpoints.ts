@@ -385,6 +385,11 @@ export class DefaultStreamlitEndpoints implements StreamlitEndpoints {
     params: AxiosRequestConfig
   ): Promise<AxiosResponse<T>> {
     params.url = url
+    // Streamlit sets the X-Xsrftoken header itself (below) when XSRF protection
+    // is enabled. Disable axios's built-in XSRF cookie handling so it never
+    // reads document.cookie, which throws a SecurityError in an iframe
+    // sandboxed without allow-same-origin.
+    params.withXSRFToken = false
 
     if (this.csrfEnabled) {
       const xsrfCookie = getCookie("_streamlit_xsrf")

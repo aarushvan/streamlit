@@ -346,6 +346,7 @@ describe("DefaultStreamlitEndpoints", () => {
       // expect(actualRequestConfig.method?.toUpperCase()).toBe("PUT");
       expect(actualRequestConfig.responseType).toBe("text")
       expect(actualRequestConfig.data).toEqual(expectedData)
+      expect(actualRequestConfig.withXSRFToken).toBe(false)
       expect(actualRequestConfig.signal).toBe(mockAbortController.signal)
       expect(actualRequestConfig.onUploadProgress).toBe(mockOnUploadProgress)
     })
@@ -600,6 +601,7 @@ describe("DefaultStreamlitEndpoints", () => {
       expect(mockRequest).toHaveBeenCalledWith({
         headers: { "X-Xsrftoken": "mockXsrfCookie" },
         withCredentials: true,
+        withXSRFToken: false,
         url,
       })
     })
@@ -616,6 +618,7 @@ describe("DefaultStreamlitEndpoints", () => {
       await endpoints.csrfRequest(url, {})
 
       expect(mockRequest).toHaveBeenCalledWith({
+        withXSRFToken: false,
         url,
       })
     })
@@ -639,6 +642,7 @@ describe("DefaultStreamlitEndpoints", () => {
       await endpoints.csrfRequest(url, {})
 
       expect(mockRequest).toHaveBeenCalledWith({
+        withXSRFToken: false,
         url,
       })
     })
@@ -664,6 +668,7 @@ describe("DefaultStreamlitEndpoints", () => {
           Authorization: "Bearer token",
         },
         withCredentials: true,
+        withXSRFToken: false,
         url,
       })
     })
@@ -693,6 +698,7 @@ describe("DefaultStreamlitEndpoints", () => {
           Accept: ["application/json", "text/plain"],
         },
         withCredentials: true,
+        withXSRFToken: false,
         url,
       })
     })
@@ -716,6 +722,7 @@ describe("DefaultStreamlitEndpoints", () => {
           "Content-Type": false,
         },
         withCredentials: true,
+        withXSRFToken: false,
         url,
       })
     })
